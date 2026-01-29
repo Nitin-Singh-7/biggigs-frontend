@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BigGigs | Signup / Login</title>
+    <link rel="icon" type="image/png" href="assets/images/biggigs Logo2.png">
+
+    <link rel="stylesheet" href="loginSignupPage.css" />
+</head>
+<body>
+
+    <img src="assets/images/biggigs..png" alt="Biggigs" class="text-logo">
+    <div class="auth-container">
+        <!-- Signup Form-->
+         <div id="signupForm" class="form-card">
+            <h2>Create your BigGigs Account</h2>
+            <form id="signup">
+                <input type="text" id="signupName" placeholder="Full Name" required />
+                <input type="email" id="signupEmail" placeholder="Email" required />
+                <input type="password" id="signupPassword" placeholder="Password" required />
+
+
+                <label for="signupRole">SignUp As: </label>
+                <select id="signupRole" required>
+                    <option value="">Select Role</option>
+                    <option value="CLIENT">Client</option>
+                    <option value="FREELANCER">Freelancer</option>
+                </select>
+                
+                <button type="submit" class="btn">Sign Up</button>
+            </form>
+
+            <p class="switch-text">
+                Already have an account?
+                <a href="#" id="switchToLogin">Log In</a>
+            </p>
+         </div>
+
+         <!--Login form -->
+         <div id="loginForm" class="form-card hidden">
+            <h2>Welcome Back</h2>
+            <form id="login">
+                <input type="email" id="loginEmail" placeholder="Email" required />
+                <input type="password" id="loginPassword" placeholder="Password" required />
+
+                <button type="submit" class="btn">Log In</button>
+            </form>
+
+            <p class="switch-text">
+                New User?
+                <a href="#" id="switchToSignup">Create Account</a>
+            </p>
+         </div>
+
+
+    </div>
+
+    <script src="loginSignupPage.js"></script>
+</body>
+</html>

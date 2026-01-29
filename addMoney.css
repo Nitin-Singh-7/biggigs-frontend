@@ -1,0 +1,57 @@
+/* Base / navbar / footer reused look */
+*{margin:0;padding:0;box-sizing:border-box;font-family:"sf pro",sans-serif}
+body{background:#f5f5f5;min-height:100vh;display:flex;flex-direction:column}
+.navbar{display:flex;align-items:center;justify-content:space-between;background:#fff;padding:12px 25px;box-shadow:0 2px 6px rgba(0,0,0,.08);position:sticky;top:0;z-index:10}
+.hamburger{font-size:22px;background:none;border:0;cursor:pointer}
+.nav-logo{height:35px; padding-left:50px;}
+.nav-spacer{flex:1}
+.nav-icon{background:none;border:0;font-size:15px;font-weight:500;cursor:pointer;margin-right:20px;display:flex;align-items:center;gap:4px;}
+.nav-user{position:relative;cursor:pointer;font-weight:600;color:#1dbf73}
+.user-popover{position:absolute;top:130%;right:0;background:#fff;border:1px solid #e8e8e8;border-radius:10px;box-shadow:0 10px 24px rgba(0,0,0,.08);padding:10px 12px;min-width:200px;display:none;z-index:1600}
+.user-popover.open{display:block}
+.user-row{font-size:14px;color:#333;margin:6px 0;display:flex;justify-content:space-between;gap:8px}
+.user-link{display:block;margin-top:8px;color:#1dbf73;text-decoration:none;font-weight:600}
+.user-link:hover{text-decoration:underline}
+
+.side-menu{position:fixed;top:64px;left:0;width:240px;height:calc(100vh - 64px);background:#fff;border-right:1px solid #eaeaea;box-shadow:4px 0 15px rgba(0,0,0,.08);display:none;flex-direction:column;padding:15px 0;z-index:1500}
+.side-menu.open{display:flex!important}
+.side-menu a{padding:12px 20px;text-align:left;background:none;border:0;font-size:15px;color:#333;text-decoration:none;transition:background .2s,color .2s}
+.side-menu a:hover{background:#f0fff7;color:#1dbf73}
+.side-logout{border-top:1px solid #eaeaea;margin-top:auto;color:#e74c3c}
+
+/* Add money card */
+.add-container{flex:1;display:flex;align-items:center;justify-content:center;padding:24px}
+.add-card{background:#fff;border:1px solid #eaeaea;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.08);padding:22px;max-width:520px;width:95%}
+.add-card h2{margin-bottom:6px}
+.muted{color:#777;margin-bottom:14px;font-size:13.5px}
+.balance-row{display:flex;justify-content:space-between;align-items:center;background:#f8fffB;border:1px solid #dff3e9;color:#0c8a4a;border-radius:10px;padding:10px 12px;margin-bottom:16px}
+label{display:block;margin:10px 0 6px;color:#333}
+input[type="number"], select{width:100%;padding:10px 12px;border:1px solid #ddd;border-radius:10px;outline:none}
+input:focus, select:focus{border-color:#1dbf73;box-shadow:0 0 0 2px rgba(29,191,115,.1)}
+.quick-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 12px}
+.chip{border:1px solid #ddd;background:#fff;border-radius:20px;padding:6px 12px;cursor:pointer}
+.chip:hover{background:#f0fff7;border-color:#1dbf73}
+.btn{width:100%;background:#1dbf73;color:#fff;border:0;padding:12px;border-radius:10px;font-weight:600;cursor:pointer;margin-top:12px}
+.btn:hover{background:#19a763}
+.note{color:#666;font-size:12.5px;margin-top:10px}
+
+/* Footer */
+.footer{display:flex;align-items:center;justify-content:space-between;background:#fff;border-top:1px solid #ddd;padding:12px 25px;font-size:14px;color:#444;flex-wrap:wrap}
+.footer-logo{height:28px}
+.footer-left,.footer-center,.footer-right{display:flex;align-items:center;gap:10px}
+.footer-right span{margin-left:10px}
+
+
+body::before{
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url("assets/images/bgimage3.jpg") no-repeat center center/cover;
+    filter: blur(6px);
+    z-index: -1;
+    transform: scale(1.1)
+    
+}

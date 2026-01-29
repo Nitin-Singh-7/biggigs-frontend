@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biggigs | My Orders</title>
+    <link rel="icon" type="image/png" href="assets/images/biggigs Logo2.png">
+    <link rel="stylesheet" href="myOrders.css">
+</head>
+<body>
+    <!--Navbar-->
+    <header class="navbar">
+        <button type="button" class="hamburger" id="menuBtn" aria-label="Open menu">☰</button>
+        <img src="assets/images/biggigs..png" id="biggigsText" alt="Biggigs" class="nav-logo" />
+        <button class="nav-icon" id="chatBtn" aria-label="Messages">🖂</button>
+
+        <!--Username + pop over-->
+        <div class="nav-user" id="navUserWrap">
+            <span id="navUsername">User</span>
+            <div class="user-popover" id="userPopover">
+              <div class="user-row">Balance:<span id="popBalance">₹0</span></div>
+              <div class="user-row">Role:<span id="popRole">-</span></div>
+              <a href="addMoney.html" class="user-link">Add Money</a>
+            </div>
+        </div>
+    </header>
+    <!--Side bar-->
+    <nav class="side-menu" id="sideMenu">
+        <a href="addMoney.html">Deposit Money</a>
+        <a href="messages.html">Inbox</a>
+        <a href="about.html">About</a>
+        <a href="#" id="logoutLink">Log Out</a>
+    </nav>
+
+    
+    <!--CONTENT-->
+     <!-- CONTENT -->
+  <main id="content">
+    <section class="orders-header">
+      <h2>My Orders</h2>
+      <div class="orders-filters">
+        <button class="filter-btn" data-status="ALL">All</button>
+        <button class="filter-btn" data-status="PENDING">Pending</button>
+        <button class="filter-btn" data-status="ACCEPTED">Accepted</button>
+        <button class="filter-btn" data-status="COMPLETED">Completed</button>
+      </div>
+    </section>
+
+    <section id="ordersList" class="orders-list">
+      <!-- Orders will be rendered here by myOrders.js -->
+      <div class="empty-state" id="emptyState" style="display:none;">
+        <img src="assets/images/empty-box.png" alt="" class="empty-ill" />
+        <p>No orders yet.</p>
+        <a href="browse.html" class="link">Browse gigs →</a>
+      </div>
+    </section>
+  </main>
+
+    <!-- FOOTER -->
+<footer class="footer">
+    <div class="footer-left">
+      <img src="assets/images/biggigs..png" alt="Biggigs" class="nav-logo">
+    </div>
+  
+    <div class="footer-center">
+      <span>© 2025 Biggigs International Ltd.</span>
+    </div>
+  
+    <div class="footer-right">
+      <span>🌐 English</span>
+      <span>₹ INR</span>
+    </div>
+  </footer>
+  
+    <script src="myOrders.js" defer></script>
+</body>
+</html>

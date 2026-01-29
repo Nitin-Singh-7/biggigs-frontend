@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Biggigs | Messages</title>
+  <link rel="icon" type="image/png" href="assets/images/biggigs Logo2.png">
+  <link rel="stylesheet" href="messages.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <button type="button" class="hamburger" id="menuBtn" aria-label="Open menu">☰</button>
+    <img src="assets/images/biggigs..png" alt="Biggigs" class="nav-logo" />
+    <div class="nav-spacer"></div>
+    <a class="nav-icon" href="browse.html">Browse</a>
+
+    <!-- Username + popover -->
+    <div class="nav-user" id="navUserWrap">
+      <span id="navUsername">User</span>
+      <div class="user-popover" id="userPopover">
+        <div class="user-row"><b>Balance:</b> <span id="popBalance">₹0</span></div>
+        <div class="user-row"><b>Role:</b> <span id="popRole">-</span></div>
+        <a href="addMoney.html" class="user-link">Add money</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- SIDE MENU -->
+  <nav class="side-menu" id="sideMenu">
+    <a href="addMoney.html">Deposit Money</a>
+    <a href="myOrders.html">My Orders</a>
+    <a href="about.html">About</a>
+    <a href="browse.html">Browse</a>
+    <a href="#" id="logoutLink" class="side-logout">Logout</a>
+  </nav>
+
+  <!-- CHAT LAYOUT -->
+  <main class="chat-layout">
+    <!-- Left: conversations list -->
+    <aside class="chat-list" id="chatList">
+      <div class="chat-list-header">
+        <h3>Inbox</h3>
+        <input type="text" id="chatSearch" placeholder="Search chats..." />
+      </div>
+      <ul id="threads">
+        <!-- JS will render <li> items:
+          <li class="thread active" data-order-id="123">
+            <img class="avatar" src="assets/images/avatar.png" alt="">
+            <div class="meta">
+              <div class="top">
+                <span class="name">Seller Name</span>
+                <time class="time">12:45</time>
+              </div>
+              <div class="last">Last message preview…</div>
+            </div>
+          </li>
+        -->
+      </ul>
+    </aside>
+
+    <!-- Right: active chat -->
+    <section class="chat-pane">
+      <!-- chat header -->
+      <header class="chat-header" id="chatHeader">
+        <div class="peer">
+          <img class="avatar" src="assets/images/avatar.png" alt="">
+          <div>
+            <div class="peer-name" id="peerName">Select a conversation</div>
+            <div class="peer-sub" id="peerSub">Order: —</div>
+          </div>
+        </div>
+        <div class="chat-actions">
+          <button type="button" id="viewOrderBtn" class="link">View Order</button>
+        </div>
+      </header>
+
+      <!-- messages area -->
+      <div class="chat-body" id="chatBody">
+        <!-- JS will render message bubbles:
+          <div class="msg row me">
+            <div class="bubble">Hi there 👋</div>
+            <time>12:44</time>
+          </div>
+          <div class="msg row other">
+            <div class="bubble">Hello! How can I help?</div>
+            <time>12:45</time>
+          </div>
+        -->
+        <div class="empty-chat" id="emptyChat">Pick a chat from the left to start messaging.</div>
+      </div>
+
+      <!-- input -->
+      <footer class="chat-input">
+        <form id="sendForm">
+          <input type="text" id="messageInput" placeholder="Type a message" autocomplete="off" required />
+          <button type="submit" id="sendBtn">Send</button>
+        </form>
+      </footer>
+    </section>
+  </main>
+
+  <!-- SCRIPTS -->
+  <script src="messages.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Biggigs | Orders Received</title>
+  <link rel="icon" type="image/png" href="assets/images/biggigs Logo2.png">
+  <link rel="stylesheet" href="ordersReceived.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <button type="button" class="hamburger" id="menuBtn">☰</button>
+    <img src="assets/images/biggigs..png" class="nav-logo" alt="Biggigs">
+    <div class="nav-spacer"></div>
+    <a class="nav-icon" href="myGigs.html">My Gigs</a>
+    <a class="nav-icon" href="messages.html">Inbox</a>
+
+    <div class="nav-user" id="navUserWrap">
+      <span id="navUsername">User</span>
+      <div class="user-popover" id="userPopover">
+        <div class="user-row"><b>Balance:</b> <span id="popBalance">₹0</span></div>
+        <div class="user-row"><b>Role:</b> <span id="popRole">-</span></div>
+        <a href="addMoney.html" class="user-link">➕ Add money</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- SIDE MENU -->
+  <nav class="side-menu" id="sideMenu">
+    <a href="myGigs.html">My Gigs</a>
+    <a href="ordersReceived.html">Orders Received</a>
+    <a href="messages.html">Inbox</a>
+    <a href="browse.html">Browse</a>
+    <a href="#" id="logoutLink" class="side-logout">Logout</a>
+  </nav>
+
+  <!-- CONTENT -->
+  <main id="content">
+    <section class="head">
+      <h2>Orders Received</h2>
+      <div class="filters">
+        <select id="statusFilter">
+          <option value="ALL">All</option>
+          <option value="PENDING">Pending</option>
+          <option value="ACCEPTED">Accepted</option>
+          <option value="COMPLETED">Completed</option>
+          <option value="REJECTED">Rejected</option>
+        </select>
+      </div>
+    </section>
+
+    <section id="ordersList" class="order-list">
+      <!-- cards render here -->
+    </section>
+
+    <div id="emptyState" class="empty-state" style="display:none;">
+      <p>No orders yet.</p>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-left"><img src="assets/images/biggigs..png" class="footer-logo"></div>
+    <div class="footer-center">© 2025 Biggigs International Ltd.</div>
+    <div class="footer-right"><span>🌐 English</span><span>₹ INR</span></div>
+  </footer>
+
+  <!-- Confirm Action Modal -->
+  <div id="confirmModal" class="modal">
+    <div class="modal-dialog">
+      <h3 id="confirmTitle">Confirm</h3>
+      <p id="confirmText">Are you sure?</p>
+      <div class="modal-actions">
+        <button id="confirmYes" class="btn-primary">Yes</button>
+        <button id="confirmNo" class="btn-secondary">No</button>
+      </div>
+      <button class="modal-close" id="confirmClose">✖</button>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast"></div>
+
+  <script src="ordersReceived.js" defer></script>
+</body>
+</html>

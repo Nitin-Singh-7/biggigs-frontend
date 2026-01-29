@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Biggigs | My Gigs</title>
+  <link rel="icon" type="image/png" href="assets/images/biggigs Logo2.png">
+  <link rel="stylesheet" href="myGigs.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <button type="button" class="hamburger" id="menuBtn">☰</button>
+    <img src="assets/images/biggigs..png" class="nav-logo" alt="Biggigs">
+    <div class="nav-spacer"></div>
+    
+    <a class="nav-icon" href="messages.html">🖂</a>
+    <a class="nav-orders" href="ordersReceived.html">My Orders</a>
+    <div class="nav-user" id="navUserWrap">
+      <span id="navUsername">User</span>
+      <div class="user-popover" id="userPopover">
+        <div class="user-row"><b>Balance:</b> <span id="popBalance">₹0</span></div>
+        <div class="user-row"><b>Role:</b> <span id="popRole">-</span></div>
+        <a href="addMoney.html" class="user-link">Add money</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- SIDE MENU -->
+  <nav class="side-menu" id="sideMenu">
+    <a href="myGigs.html">My Gigs</a>
+    <a href="ordersReceived.html">Orders Received</a>
+    <a href="messages.html">Inbox</a>
+    <a href="browse.html">Browse</a>
+    <a href="#" id="logoutLink" class="side-logout">Logout</a>
+  </nav>
+
+  <!-- CONTENT -->
+  <main id="content">
+    <section class="gigs-header">
+      <h2>My Gigs</h2>
+      <button id="newGigBtn" class="btn-primary">+ Create New Gig</button>
+    </section>
+
+    <section id="gigList" class="gig-grid"><!-- cards render here --></section>
+
+    <div id="emptyState" class="empty-state" style="display:none;">
+      <p>No gigs yet. Create your first gig!</p>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-left"><img src="assets/images/biggigs..png" class="footer-logo"></div>
+    <div class="footer-center">© 2025 Biggigs International Ltd.</div>
+    <div class="footer-right"><span>🌐 English</span><span>₹ INR</span></div>
+  </footer>
+
+  <!-- Create/Edit Modal -->
+  <div id="gigModal" class="modal">
+    <div class="modal-dialog">
+      <h3 id="gigModalTitle">Create Gig</h3>
+      <form id="gigForm" class="gig-form">
+        <input type="hidden" id="gigId">
+      
+        <div class="form-row">
+          <div class="field">
+            <label for="gigTitle">Title <span class="req">*</span></label>
+            <input type="text" id="gigTitle" placeholder="e.g. Professional Logo Design" required>
+            <div class="hint">Keep it short and clear (max ~80 chars).</div>
+          </div>
+      
+          <div class="field">
+            <label for="gigTimeline">Timeline</label>
+            <input type="text" id="gigTimeline" placeholder="e.g. 3 days">
+            <div class="hint">Typical delivery time.</div>
+          </div>
+        </div>
+      
+        <div class="field">
+          <label for="gigDesc">Description <span class="req">*</span></label>
+          <textarea id="gigDesc" rows="5" placeholder="Describe what you offer, deliverables, requirements..." required></textarea>
+          <div class="hint">Be specific about scope and what the client will receive.</div>
+        </div>
+      
+        <div class="form-row">
+          <div class="field">
+            <label for="gigPrice">Price (INR) <span class="req">*</span></label>
+            <div class="input-with-prefix">
+              <span class="prefix">₹ </span>
+              <input type="number" id="gigPrice" min="1" placeholder="e.g. 1499" required>
+            </div>
+            <div class="hint">Base package price.</div>
+          </div>
+      
+          <div class="field">
+            <label for="gigThumb">Thumbnail URL (optional)</label>
+            <input type="url" id="gigThumb" placeholder="https://.../image.png">
+            <div class="hint">Paste an image URL (uploads later).</div>
+          </div>
+        </div>
+      
+        <div class="thumb-preview" id="thumbPreviewWrap" style="display:none;">
+          <img id="thumbPreview" alt="Thumbnail preview">
+        </div>
+      
+        <div class="modal-actions form-actions">
+          <button type="submit" class="btn-primary">Save</button>
+          <button type="button" id="gigCancel" class="btn-secondary">Cancel</button>
+        </div>
+      </form>
+      
+      <button class="modal-close" id="gigClose">✖</button>
+    </div>
+  </div>
+
+  <!-- Toast (for messages) -->
+  <div id="toast" class="toast"></div>
+
+  <script src="myGigs.js" defer></script>
+</body>
+</html>
